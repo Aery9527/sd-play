@@ -276,13 +276,13 @@ C:\stable-diffusion-webui\venv\Scripts\python.exe C:\sd-forge\launch.py --skip-p
 
 | 模型 | 最低 VRAM | RTX 5070（12 GB） | RTX 5080（16 GB） | RTX 5090（32 GB） |
 |------|:--------:|:-----------------:|:-----------------:|:-----------------:|
-| SD 1.5 | 4 GB | ✅ 批次生成 | ✅ 批次生成 | ✅ 無限制 |
-| SDXL | 8 GB | ✅ 1024×1024 | ✅ 高解析度 + 批次 | ✅ 無限制 |
-| SDXL + Refiner | 12 GB | ⚠️ 記憶體緊張 | ✅ | ✅ |
-| SD 3.5 Medium | 10 GB | ✅ | ✅ | ✅ |
-| FLUX.1（fp8 量化） | 10 GB | ✅ | ✅ | ✅ |
-| SD 3.5 Large（fp16） | 22 GB | ❌ | ⚠️ 需量化 | ✅ |
-| FLUX.1（fp16 完整） | 24 GB | ❌ | ❌ | ✅ |
+| [SD 1.5](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) | 4 GB | ✅ 批次生成 | ✅ 批次生成 | ✅ 無限制 |
+| [SDXL](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) | 8 GB | ✅ 1024×1024 | ✅ 高解析度 + 批次 | ✅ 無限制 |
+| [SDXL + Refiner](https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-1.0) | 12 GB | ⚠️ 記憶體緊張 | ✅ | ✅ |
+| [SD 3.5 Medium](https://huggingface.co/stabilityai/stable-diffusion-3.5-medium) | 10 GB | ✅ | ✅ | ✅ |
+| [FLUX.1 dev（fp8 量化）](https://huggingface.co/black-forest-labs/FLUX.1-dev) | 10 GB | ✅ | ✅ | ✅ |
+| [SD 3.5 Large（fp16）](https://huggingface.co/stabilityai/stable-diffusion-3.5-large) | 22 GB | ❌ | ⚠️ 需量化 | ✅ |
+| [FLUX.1 dev（fp16 完整）](https://huggingface.co/black-forest-labs/FLUX.1-dev) | 24 GB | ❌ | ❌ | ✅ |
 
 **圖例說明：**
 - ✅ 可正常使用
