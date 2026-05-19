@@ -8,6 +8,7 @@
 ## Quick Navigation
 
 - [什麼是 Stable Diffusion](#什麼是-stable-diffusion)
+- [基本概念](#基本概念)
 - [前端選擇](#前端選擇)
 - [Windows 安裝指南](#windows-安裝指南)
   - [前置需求](#前置需求)
@@ -24,13 +25,66 @@
 
 ## 什麼是 Stable Diffusion？
 
-Stable Diffusion 是一個開源的文字生成圖像模型（text-to-image），可在消費級顯示卡上本機執行，無需付費 API。
+Stable Diffusion 是一個開源的文字生成圖像模型（text-to-image），可在消費級顯示卡上本機執行，無需付費 API。你輸入一段文字描述（prompt），模型就會從噪點逐步還原出一張圖像。
 
-核心概念：
+[Back to top](#quick-navigation)
 
-- **模型（Checkpoint）**：決定畫風的主要權重檔
-- **前端 UI**：提供操作介面，本指南以 SD WebUI Forge 為主
-- **LoRA / VAE**：附加的微調模型或解碼器，用於調整輸出風格
+---
+
+## 基本概念
+
+在開始之前，有四個名詞會反覆出現，理解它們能避免很多困惑。
+
+```mermaid
+flowchart TD
+    P["Prompt（文字描述）"] --> SD["Stable Diffusion 推理"]
+    CK["Checkpoint\n（決定整體風格）"] --> SD
+    VAE["VAE\n（決定色彩與細節）"] --> SD
+    LO["LoRA\n（疊加風格或角色）"] --> SD
+    CN["ControlNet\n（控制構圖與姿態）"] --> SD
+    SD --> IMG["生成圖像"]
+    style CK fill:#d4edda,stroke:#28a745,color:#155724
+    style VAE fill:#fff3cd,stroke:#ffc107,color:#856404
+    style LO fill:#e3f2fd,stroke:#1976d2,color:#0d47a1
+    style CN fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c
+```
+
+### Checkpoint（主模型）
+
+整個生成流程的核心，決定圖像的整體畫風與能力。你選哪個 Checkpoint，基本上就決定了「這張圖會長什麼調性」。
+
+- 不同 Checkpoint 對應不同風格：寫實人像、動漫、油畫、概念設計⋯⋯
+- 常見格式：`.safetensors`（推薦）、`.ckpt`
+- 主流版本：**SD 1.5**（輕量、生態豐富）、**SDXL**（畫質更高，需要更多 VRAM）
+
+### LoRA
+
+輕量的附加模型，在不改動 Checkpoint 的情況下「疊加」特定風格、角色或概念。
+
+- 單檔通常只有 10–200 MB，可同時疊加多個
+- 常見用途：固定特定角色外觀、套用特定畫師風格、強化特定物件細節
+- 使用方式：放入 `models/Lora/` 後，在 prompt 裡加入 `<lora:filename:權重>` 觸發
+
+### VAE（Variational Autoencoder）
+
+負責將 SD 內部的「潛在空間數據」解碼為最終像素圖像。VAE 的品質直接影響色彩飽和度與細節銳利度。
+
+- 部分 Checkpoint 已內建優化過的 VAE，不需額外載入
+- 若圖像顏色偏灰或細節模糊，通常換一個 VAE 即可改善
+- 最常用的通用 VAE：`vae-ft-mse-840000-ema-pruned`
+
+### ControlNet
+
+讓你用「控制圖」精確指定構圖、姿態或線條，取代純靠 prompt 碰運氣的方式。
+
+| 控制類型 | 輸入什麼 | 控制什麼 |
+|---------|---------|---------|
+| Canny / Lineart | 線稿圖 | 物件輪廓 |
+| Depth | 深度圖 | 空間層次感 |
+| OpenPose | 骨架圖 | 人物姿態 |
+| Tile | 低解析度原圖 | 細節修復／放大 |
+
+> 新手可以先不裝 ControlNet 模型，等熟悉基本生成流程後再加入。
 
 [Back to top](#quick-navigation)
 
