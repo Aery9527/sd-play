@@ -18,6 +18,7 @@
 - [開始使用](#開始使用)
   - [啟動指令](#啟動指令)
   - [下載模型](#下載模型)
+  - [RTX 50xx 顯卡與模型對照](#rtx-50xx-顯卡與模型對照)
 - [macOS 安裝指南](#macos-安裝指南)
 - [Linux 安裝指南](#linux-安裝指南)
 
@@ -268,6 +269,29 @@ C:\stable-diffusion-webui\venv\Scripts\python.exe C:\sd-forge\launch.py --skip-p
 |---------|------|---------|
 | SD 1.5 系（如 Realistic Vision） | 速度快、資源需求低 | ~2 GB |
 | SDXL 系（如 DreamShaper XL） | 畫質更細緻，需較多 VRAM | ~6 GB |
+
+---
+
+### RTX 50xx 顯卡與模型對照
+
+| 模型 | 最低 VRAM | RTX 5070（12 GB） | RTX 5080（16 GB） | RTX 5090（32 GB） |
+|------|:--------:|:-----------------:|:-----------------:|:-----------------:|
+| SD 1.5 | 4 GB | ✅ 批次生成 | ✅ 批次生成 | ✅ 無限制 |
+| SDXL | 8 GB | ✅ 1024×1024 | ✅ 高解析度 + 批次 | ✅ 無限制 |
+| SDXL + Refiner | 12 GB | ⚠️ 記憶體緊張 | ✅ | ✅ |
+| SD 3.5 Medium | 10 GB | ✅ | ✅ | ✅ |
+| FLUX.1（fp8 量化） | 10 GB | ✅ | ✅ | ✅ |
+| SD 3.5 Large（fp16） | 22 GB | ❌ | ⚠️ 需量化 | ✅ |
+| FLUX.1（fp16 完整） | 24 GB | ❌ | ❌ | ✅ |
+
+**圖例說明：**
+- ✅ 可正常使用
+- ⚠️ 可運行，但受限：SDXL + Refiner 建議分步載入；SD 3.5 Large 需搭配 fp8/nf4 量化
+- ❌ VRAM 不足，不建議嘗試
+
+> **新手建議路徑：**
+> - RTX 5070 / 5080：從 **SDXL** 或 **FLUX.1 fp8** 入門，畫質與相容性平衡最佳
+> - RTX 5090：可直接嘗試 **FLUX.1 fp16** 或 **SD 3.5 Large**，最高品質
 
 [Back to top](#quick-navigation)
 
